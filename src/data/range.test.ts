@@ -14,4 +14,11 @@ describe("typedRange", () => {
   it("returns a single-element array for a limit of 1", () => {
     expect(typedRange(1)).toEqual([0]);
   });
+
+  it("returns number[] for a widened (non-literal) length", () => {
+    const length = 1000 as number;
+    const result = typedRange(length);
+    expect(result).toHaveLength(1000);
+    expect(result[999]).toBe(999);
+  });
 });
