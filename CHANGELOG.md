@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.1] - 2026-12-12
+
+### Fixed
+
+- `Range<number>` (and `typedRange` called with a widened `number`) now resolves to `number[]` instead of the
+  empty tuple `[]`; `typedRange`'s `N` is also a `const` type parameter so literal lengths are always inferred
+  exactly
+- `typedRange`'s JSDoc now matches its `length` parameter name
+
 ## [4.1.0] - 2026-10-27
 
 ### Added
