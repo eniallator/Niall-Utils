@@ -44,14 +44,14 @@ const tarball = resolve(repoRoot, tarballFile);
 console.log(`Created tarball: ${tarballFile}`);
 
 const paths = new Set<string>();
-const pkgJsonChunks: Buffer[] = [];
+let pkgJsonText = "";
 
 await tar.list({
   file: tarball,
-  onReadEntry: entry => {
+  onEntry: async entry => {
     paths.add(entry.path);
     if (entry.path === "package/package.json") {
-      entry.on("data", (chunk: Buffer) => pkgJsonChunks.push(chunk));
+      pkgJsonText = await entry.text();
     }
   },
 });
@@ -66,9 +66,7 @@ for (const expected of [
   }
 }
 
-const pkg = JSON.parse(
-  Buffer.concat(pkgJsonChunks).toString("utf8")
-) as PackedPackageJson;
+const pkg = JSON.parse(pkgJsonText) as PackedPackageJson;
 
 if (
   !Array.isArray(pkg.files) ||

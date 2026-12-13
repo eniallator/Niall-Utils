@@ -6,6 +6,7 @@ import {
   mapRecord,
   omit,
   pick,
+  recordFromEntries,
   typedFromEntries,
   typedKeys,
   typedToEntries,
@@ -91,6 +92,21 @@ describe("typedFromEntries", () => {
 
   it("returns empty object for empty entries", () => {
     expect(typedFromEntries([])).toEqual({});
+  });
+});
+
+describe("recordFromEntries", () => {
+  it("creates a record from entries", () => {
+    expect(
+      recordFromEntries([
+        ["a", 1],
+        ["b", 2],
+      ])
+    ).toEqual({ a: 1, b: 2 });
+  });
+
+  it("returns empty record for empty entries", () => {
+    expect(recordFromEntries([])).toEqual({});
   });
 });
 

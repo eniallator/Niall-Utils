@@ -74,6 +74,10 @@ export const typedFromEntries = <O extends object>(
   entries: readonly Entry<O>[]
 ): O => Object.fromEntries(entries) as O;
 
+export const recordFromEntries = <K extends PropertyKey, V>(
+  entries: [K, V][]
+): Record<K, V> => Object.fromEntries(entries) as Record<K, V>;
+
 /**
  * Maps every entry of an object to a new `[key, value]` pair, producing a new object, similarly to
  * `Array.prototype.map` but for objects. The mapper receives the entry, its index and the full entry list.

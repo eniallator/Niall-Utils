@@ -5,23 +5,23 @@ import type { AnyArgFn } from "../core/types.ts";
  * the previous function's output, and returns the final result, fully typed at every step.
  */
 export interface Pipe {
-  <A>(data: A): A;
-  <A, B = never>(data: A, ab: (_: A) => B): B;
-  <A, B = never, C = never>(data: A, ab: (_: A) => B, bc: (_: B) => C): C;
-  <A, B = never, C = never, D = never>(
+  <const A>(data: A): A;
+  <const A, B = never>(data: A, ab: (_: A) => B): B;
+  <const A, B = never, C = never>(data: A, ab: (_: A) => B, bc: (_: B) => C): C;
+  <const A, B = never, C = never, D = never>(
     data: A,
     ab: (_: A) => B,
     bc: (_: B) => C,
     cd: (_: C) => D
   ): D;
-  <A, B = never, C = never, D = never, E = never>(
+  <const A, B = never, C = never, D = never, E = never>(
     data: A,
     ab: (_: A) => B,
     bc: (_: B) => C,
     cd: (_: C) => D,
     de: (_: D) => E
   ): E;
-  <A, B = never, C = never, D = never, E = never, F = never>(
+  <const A, B = never, C = never, D = never, E = never, F = never>(
     data: A,
     ab: (_: A) => B,
     bc: (_: B) => C,
@@ -29,7 +29,7 @@ export interface Pipe {
     de: (_: D) => E,
     ef: (_: E) => F
   ): F;
-  <A, B = never, C = never, D = never, E = never, F = never, G = never>(
+  <const A, B = never, C = never, D = never, E = never, F = never, G = never>(
     data: A,
     ab: (_: A) => B,
     bc: (_: B) => C,
@@ -39,7 +39,7 @@ export interface Pipe {
     fg: (_: F) => G
   ): G;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -58,7 +58,7 @@ export interface Pipe {
     gh: (_: G) => H
   ): H;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -79,7 +79,7 @@ export interface Pipe {
     hi: (_: H) => I
   ): I;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -102,7 +102,7 @@ export interface Pipe {
     ij: (_: I) => J
   ): J;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -127,7 +127,7 @@ export interface Pipe {
     jk: (_: J) => K
   ): K;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -154,7 +154,7 @@ export interface Pipe {
     kl: (_: K) => L
   ): L;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -183,7 +183,7 @@ export interface Pipe {
     lm: (_: L) => M
   ): M;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -214,7 +214,7 @@ export interface Pipe {
     mn: (_: M) => N
   ): N;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -247,7 +247,7 @@ export interface Pipe {
     no: (_: N) => O
   ): O;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -282,7 +282,7 @@ export interface Pipe {
     op: (_: O) => P
   ): P;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -319,7 +319,7 @@ export interface Pipe {
     pq: (_: P) => Q
   ): Q;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -358,7 +358,7 @@ export interface Pipe {
     qr: (_: Q) => R
   ): R;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -399,7 +399,7 @@ export interface Pipe {
     rs: (_: R) => S
   ): S;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,
@@ -442,7 +442,7 @@ export interface Pipe {
     st: (_: S) => T
   ): T;
   <
-    A,
+    const A,
     B = never,
     C = never,
     D = never,

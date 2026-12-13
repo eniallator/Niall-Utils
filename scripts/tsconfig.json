@@ -1,0 +1,8 @@
+{
+  "extends": "../tsconfig.common.json",
+  "include": ["./**/*.ts"],
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  }
+}
